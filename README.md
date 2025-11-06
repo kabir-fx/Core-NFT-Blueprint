@@ -17,7 +17,7 @@ A Solana program blueprint for creating and managing Metaplex Core NFTs. This pr
 ## Verifiable addresses (Devnet)
 NFT Address: [FRA7M1NYjWJs8LRkt8qcrF9Gn659zmJSbnfnWeuEmoS7](https://core.metaplex.com/explorer/FRA7M1NYjWJs8LRkt8qcrF9Gn659zmJSbnfnWeuEmoS7?env=devnet)
 
-Vault State Address: [CZDwqC6ex6njsAcdSKww5f9GEkKCdTfUPk4Dx1QLd2xf](https://explorer.solana.com/address/CZDwqC6ex6njsAcdSKww5f9GEkKCdTfUPk4Dx1QLd2xf?cluster=devnet)
+Collection Address: [CZDwqC6ex6njsAcdSKww5f9GEkKCdTfUPk4Dx1QLd2xf](https://explorer.solana.com/address/CZDwqC6ex6njsAcdSKww5f9GEkKCdTfUPk4Dx1QLd2xf?cluster=devnet)
 
 <p align="center">
   <img src="./assets/readme-nft.png" alt="NFT" width="49%" />
