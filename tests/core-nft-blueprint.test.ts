@@ -133,7 +133,7 @@ describe('core-nft-blueprint', async () => {
     const ix = getCreateCoreCollectionInstruction({
       collection,
       payer,
-      updateAuthority: undefined,
+      updateAuthority: address(umi.identity.publicKey),
       systemProgram: address('11111111111111111111111111111111'),
       mplCoreProgram: address(MPL_CORE_PROGRAM_ID),
       args: {
@@ -169,7 +169,7 @@ describe('core-nft-blueprint', async () => {
       systemProgram: address('11111111111111111111111111111111'),
       mplCoreProgram: address(MPL_CORE_PROGRAM_ID),
       args: {
-        name: 'Plunge #1',
+        name: "Kabir's Winter Collection #1",
         uri: nftMetadataUri,
       }
     });
