@@ -83,21 +83,23 @@ yarn test
 ## Project Structure
 
 ```
-├── programs/core-nft-blueprint/            # Rust smart contract
+├── programs/core-nft-blueprint/                    # Rust smart contract
 │   ├── src/
-│   │   ├── lib.rs                          # Main program logic
-│   │   ├── errors.rs                       # Custom error definitions
-│   │   └── handlers/                       # Instruction handlers
-│   │       ├── collection.rs               # Collection creation logic
-│   │       ├── core_asset.rs               # Asset creation logic
-│   │       └── shared_metadata_args.rs     # Shared types
-│   └── Cargo.toml                          # Rust dependencies
-├── tests/                                  # Vitest test suite
-├── dist/js-client/                         # Generated TypeScript client
-├── assets/                                 # Sample images
-├── create-codama-client.ts                 # Client generation script
-├── Anchor.toml                             # Anchor configuration
-└── migrations/deploy.ts                    # Deployment migration
+│   │   ├── lib.rs                                  # Main program logic
+│   │   ├── errors.rs                               # Custom error definitions
+│   │   └── handlers/                               # Instruction handlers
+│   │       ├── collection_plugins.rs               # Collection plugins
+│   │       ├── collection.rs                       # Collection creation logic
+│   │       ├── core_asset.rs                       # Asset creation logic
+│   │       ├── core_plugins.rs                     # Asset plugins
+│   │       └── shared_metadata_args.rs             # Shared types
+│   └── Cargo.toml                                  # Rust dependencies
+├── tests/                                          # Vitest test suite
+├── dist/js-client/                                 # Generated TypeScript client
+├── assets/                                         # Sample images
+├── create-codama-client.ts                         # Client generation script
+├── Anchor.toml                                     # Anchor configuration
+└── migrations/deploy.ts                            # Deployment migration
 ```
 
 ## Contributing
