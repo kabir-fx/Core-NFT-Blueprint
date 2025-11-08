@@ -10,7 +10,10 @@
 use anchor_lang::prelude::*;
 use mpl_core::{instructions::CreateCollectionV2CpiBuilder, ID as MPL_CORE_ID};
 
-use crate::{errors::ErrorCode, handlers::MetadataCreationArgs};
+use crate::{
+    errors::ErrorCode,
+    handlers::{get_collection_plugins, MetadataCreationArgs},
+};
 
 /// Accounts required for creating a Core Collection
 ///
@@ -75,11 +78,20 @@ pub fn create_core_collection(
         None => None,
     };
 
+    // Determine the creator address: use update_authority if provided, otherwise use payer
+    // This ensures the creator is verified since they're signing the transaction
+    let creator_address = match &ctx.accounts.update_authority {
+        Some(update_authority) => update_authority.key(),
+        None => ctx.accounts.payer.key(),
+    };
+
     // Build and invoke the CreateCollectionV2 instruction via CPI
     // This creates the actual collection on the Metaplex Core program
     CreateCollectionV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
         .collection(&ctx.accounts.collection.to_account_info())
         .payer(&ctx.accounts.payer.to_account_info())
+        .plugins(get_collection_plugins(creator_address))
+        .external_plugin_adapters(vec![])
         .update_authority(update_authority.as_ref())
         .system_program(&ctx.accounts.system_program)
         // Metadata arguments

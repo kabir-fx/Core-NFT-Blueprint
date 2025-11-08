@@ -9,10 +9,12 @@
 
 use anchor_lang::prelude::*;
 
+use crate::{
+    errors::ErrorCode,
+    handlers::{get_core_plugins, MetadataCreationArgs},
+};
+
 use mpl_core::{instructions::CreateV2CpiBuilder, ID as MPL_CORE_ID};
-
-use crate::{errors::ErrorCode, handlers::MetadataCreationArgs};
-
 /// Accounts required for creating a Core Asset
 ///
 /// This struct defines all the accounts that must be provided when creating a new asset.
@@ -108,11 +110,20 @@ pub fn create_core_asset(ctx: Context<CreateAsset>, args: MetadataCreationArgs) 
         None => None,
     };
 
+    // Determine the creator address: use update_authority if provided, otherwise use payer
+    // This ensures the creator is verified since they're signing the transaction
+    let creator_address = match &ctx.accounts.update_authority {
+        Some(update_authority) => update_authority.key(),
+        None => ctx.accounts.payer.key(),
+    };
+
     // Build and invoke the CreateV2 instruction via CPI
     // This creates the actual asset on the Metaplex Core program
     CreateV2CpiBuilder::new(&ctx.accounts.mpl_core_program.to_account_info())
         .asset(&ctx.accounts.asset.to_account_info())
         .collection(collection.as_ref())
+        .plugins(get_core_plugins(creator_address))
+        .external_plugin_adapters(vec![])
         .authority(authority.as_ref())
         .payer(&ctx.accounts.payer.to_account_info())
         .owner(owner.as_ref())
